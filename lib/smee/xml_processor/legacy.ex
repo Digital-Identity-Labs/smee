@@ -56,7 +56,10 @@ defmodule Smee.XMLProcessor.Legacy do
 
   @impl true
   def well_formed(xml, opts) do
-    Xmllint.well_formed(xml, opts)
+    case Xmllint.well_formed(xml, opts) do
+      {:ok, txt} -> {:ok, xml}
+      {:error, msg} -> {:error, msg}
+    end
   end
 
   @impl true
