@@ -1,7 +1,7 @@
 defmodule Smee.XMLProcessor.Legacy do
 
   @moduledoc """
-  A backend for XML processing that relies on external UNIX tools (deprecatred)
+  A backend for XML processing that relies on external UNIX tools (deprecated)
   
   This code is almost the same as that used by earlier versions of Smee, and is provided in case of any issues with the
     two new backend options. However, it has issues of its own and is deprecated. Please use one of the others if you can.
@@ -22,8 +22,8 @@ defmodule Smee.XMLProcessor.Legacy do
   This is why the Legacy backend (the original XML processing code in Smee) is now deprecated. The default backend does not
   require this fix, and the optional LibXMLTools backend does not depend on Rambo.
 
-  If you are using Smee in your project and wish to use the legacy backend on a modern Mac you must explicitly declare its
-   compiler in your mix.exs file:
+  If you are using Smee in your project and wish to use the legacy backend on a modern Mac you must explicitly declare the 
+  rambo compiler in your mix.exs file:
  
    ```elixir
   # ...
