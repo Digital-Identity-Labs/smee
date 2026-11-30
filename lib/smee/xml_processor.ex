@@ -28,7 +28,7 @@ defmodule Smee.XMLProcessor do
   If you are happy to use the default backend (`Smee.XMLProcessor.Uppsala`) then no configuration is necessary. 
   
   """
-  
+
   require Logger
 
   @default_registered_backends %{
@@ -39,6 +39,8 @@ defmodule Smee.XMLProcessor do
     service: Smee.XMLProcessor.Service,
     http: Smee.XMLProcessor.HTTP,
   }
+
+  @default_backend Smee.XMLProcessor.Uppsala
 
   alias Smee.SysCfg
 
@@ -151,9 +153,22 @@ defmodule Smee.XMLProcessor do
   end
 
   @doc false
+  @spec valid?(xml :: binary(), opts :: keyword()) :: boolean()
+  def valid?(xml, opts \\ []) do
+    case validate(xml, opts) do
+      {:ok, result} -> true
+      {:error, error} -> false
+    end
+  end
+
+  @doc false
   @spec verify(xml :: binary(), certificates :: binary(), opts :: keyword()) :: {:ok, binary()} | {:error, binary()}
   def verify(xml, certificates, opts \\ []) do
-    apply(backend(opts[:backend]), :verify, [xml, certificates, opts])
+    case apply(backend(opts[:backend]), :verify, [xml, certificates, opts]) do
+      {:ok, true} -> {:ok, xml}
+      {:ok, ret_xml} when is_binary(ret_xml) -> {:ok, ret_xml}
+      {:error, msg} -> {:error, msg}
+    end
   end
 
   @doc false
@@ -259,7 +274,7 @@ defmodule Smee.XMLProcessor do
   end
 
   def backend(name) when is_atom(name) do
-    Map.get(registered_backends(), name) || name
+    Map.get(registered_backends(), name) || module_fallback(name)
   end
 
   @doc false
@@ -277,5 +292,15 @@ defmodule Smee.XMLProcessor do
   defp prep_msg(msg) do
     msg
   end
-  
+
+  @spec module_fallback(name :: binary() | atom()) :: atom()
+  defp module_fallback(name) do
+    if Code.ensure_loaded?(name) do
+      name
+    else
+      Logger.warning("Unknown module #{name}! Falling back to default XML Backend")
+      backend()
+    end
+  end
+
 end
