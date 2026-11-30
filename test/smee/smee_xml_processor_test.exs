@@ -1,8 +1,9 @@
 defmodule SmeeXMLProcessorTest do
   use ExUnit.Case, async: false
 
+  @moduletag :xmlproc
+  
   alias Smee.XMLProcessor
-  alias Smee.Resources
 
   @invalid_metadata_file "test/support/static/bad.xml"
   @valid_metadata_file "test/support/static/aggregate.xml"
@@ -14,9 +15,6 @@ defmodule SmeeXMLProcessorTest do
   @ukamf_cert_file "test/support/static/ukfederation.pem"
   @tampered_xml File.read!("test/support/static/tampered.xml")
   @bad_cert_file "test/support/static/broken.pem"
-
-  @base_schema File.read!(Resources.saml_metadata_xml_schema_file())
-  @schema_dir Resources.saml_metadata_xml_schema_dir()
 
   @adfs_single_md File.read!("test/support/static/adfs.xml")
   @adfs_xslt_stylesheet File.read!("priv/xslt/strip_adfs_idp.xsl")
@@ -121,7 +119,7 @@ defmodule SmeeXMLProcessorTest do
 
     test "returns tidied XML if passed valid XML" do
 
-      {:ok, text} = XMLProcessor.tidy(
+      {:ok, _text} = XMLProcessor.tidy(
         @valid_metadata_xml
       )
 
@@ -214,7 +212,7 @@ defmodule SmeeXMLProcessorTest do
   describe "valid?/2" do
 
     test "returns true if the XML is actually valid" do
-      assert xml = XMLProcessor.valid?(@valid_metadata_xml)
+      assert _xml = XMLProcessor.valid?(@valid_metadata_xml)
     end
 
     test "returns false if XML is invalid" do
@@ -289,7 +287,7 @@ defmodule SmeeXMLProcessorTest do
     end
 
     test "returns false if certificate is nonsense" do
-      refute = XMLProcessor.verify?(@tampered_xml, @bad_cert_file)
+      refute XMLProcessor.verify?(@tampered_xml, @bad_cert_file)
     end
 
 

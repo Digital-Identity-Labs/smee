@@ -3,7 +3,6 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
 
   @moduledoc false
   
-  alias Smee.Metadata
   alias Smee.SysCfg
 
   @base_command ~w(verify --enabled-key-data rsa --id-attr:ID urn:oasis:names:tc:SAML:2.0:metadata:EntitiesDescriptor)

@@ -4,7 +4,7 @@ defmodule Smee.XMLProcessor.ERPC do
 
   use Smee.XMLProcessor.XMLProcessorBackend, id: :erpc, status: :experimental
 
-  require Logger
+  #require Logger
 
   alias Smee.SysCfg
 

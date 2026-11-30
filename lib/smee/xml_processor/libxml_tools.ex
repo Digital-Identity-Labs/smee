@@ -19,7 +19,7 @@ defmodule Smee.XMLProcessor.LibXMLTools do
   
   use Smee.XMLProcessor.XMLProcessorBackend, id: :libxml_tools, tools: ["xmllint", "xsltproc", "xmlsec1"]
 
-  require Logger
+  #require Logger
 
   alias Smee.XMLProcessor.LibXMLTools.Xmllint
   alias Smee.XMLProcessor.LibXMLTools.Xmlsec1

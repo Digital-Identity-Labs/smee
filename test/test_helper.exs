@@ -14,7 +14,7 @@ end
 
 
 if active_xml_backend == :service do
-  {:ok, pid} = GenServer.start_link(Smee.XMLServer, [], [name: {:global, :xml_service}])
+  {:ok, _pid} = GenServer.start_link(Smee.XMLServer, [], [name: {:global, :xml_service}])
 end
 
 IO.puts Smee.XMLProcessor.information()
@@ -35,5 +35,8 @@ ex_unit_opts = [
   ]
 ]
 
-ExUnit.configure(exclude: [:compatibility, :deprecated, :examples])
+excludes = [:compatibility, :deprecated, :examples]
+excludes = if active_xml_backend != :uppsala, do: excludes ++ [:xmlproc], else: excludes
+
+ExUnit.configure(exclude: excludes)
 ExUnit.start(ex_unit_opts)

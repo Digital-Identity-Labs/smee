@@ -3,20 +3,14 @@ defmodule Smee.XMLServer do
   @moduledoc false
   
   use GenServer
-  
-  alias Smee.SysCfg
+
   alias Smee.XMLProcessor
   
   @impl true
   def init(global_opts) do
     {:ok, global_opts}
   end
-
-  @impl true
-  def handle_call(:hello, from, state) do
-    {:reply, "hello", state}
-  end
-
+  
   @impl true
   def handle_call({:tidy, xml, opts}, _from, state) do
     with {:ok, opts} <- sanitize_opts(opts) do
@@ -66,7 +60,7 @@ defmodule Smee.XMLServer do
     end
   end
 
-  def handle_call(msg, from, state) do
+  def handle_call(_msg, _from, state) do
     {:reply, {:error, "Unknown message received by XMLServer!"}, state}
   end
   

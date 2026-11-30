@@ -10,12 +10,8 @@ defmodule SmeeSharedTests.XMLProcessorCommon do
       use ExUnit.Case
 
       alias unquote(module), as: ThisBackend
-
-
-      alias Smee.Source
+      
       alias Smee.Resources
-      alias Smee.Metadata
-      alias Smee.Fetch
 
       @invalid_metadata_file "test/support/static/bad.xml"
       @valid_metadata_file "test/support/static/aggregate.xml"

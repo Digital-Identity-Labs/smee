@@ -40,8 +40,6 @@ defmodule Smee.XMLProcessor do
     http: Smee.XMLProcessor.HTTP,
   }
 
-  @default_backend Smee.XMLProcessor.Uppsala
-
   alias Smee.SysCfg
 
   @doc """
@@ -156,8 +154,8 @@ defmodule Smee.XMLProcessor do
   @spec valid?(xml :: binary(), opts :: keyword()) :: boolean()
   def valid?(xml, opts \\ []) do
     case validate(xml, opts) do
-      {:ok, result} -> true
-      {:error, error} -> false
+      {:ok, _} -> true
+      {:error, _} -> false
     end
   end
 

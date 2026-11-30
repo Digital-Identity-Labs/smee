@@ -19,7 +19,7 @@ defmodule Smee.XMLProcessor.Uppsala do
   
   use Smee.XMLProcessor.XMLProcessorBackend, id: :uppsala
   
-  require Logger
+  #require Logger
 
   alias Smee.XMLProcessor.Uppsala.Native
   alias Smee.Resources

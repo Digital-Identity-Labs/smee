@@ -40,7 +40,7 @@ defmodule Smee.XMLProcessor.Legacy do
   
   use Smee.XMLProcessor.XMLProcessorBackend, id: :legacy, tools: ["xmllint", "xsltproc", "xmlsec1"], status: :deprecated
   
-  require Logger
+  #require Logger
 
   alias Smee.XMLProcessor.Legacy.Xmllint
   alias Smee.XMLProcessor.Legacy.Xmlsec1
@@ -57,7 +57,7 @@ defmodule Smee.XMLProcessor.Legacy do
   @impl true
   def well_formed(xml, opts) do
     case Xmllint.well_formed(xml, opts) do
-      {:ok, txt} -> {:ok, xml}
+      {:ok, _txt} -> {:ok, xml}
       {:error, msg} -> {:error, msg}
     end
   end

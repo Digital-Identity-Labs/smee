@@ -2,10 +2,7 @@ defmodule SmeeNativeUppsalaXMLProcessorTest do
   use ExUnit.Case, async: false
 
   alias Smee.XMLProcessor.Uppsala.Native
-  alias Smee.Source
   alias Smee.Resources
-  alias Smee.Metadata
-  alias Smee.Fetch
 
 
   @invalid_metadata_file "test/support/static/bad.xml"

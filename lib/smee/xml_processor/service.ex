@@ -4,7 +4,7 @@ defmodule Smee.XMLProcessor.Service do
   
   use Smee.XMLProcessor.XMLProcessorBackend, id: :service, status: :experimental
 
-  require Logger
+  #require Logger
 
   alias Smee.SysCfg
 
