@@ -2,7 +2,7 @@ defmodule SmeeXMLProcessorLegacyTest do
   use ExUnit.Case, async: false
   
   use SmeeSharedTests.XMLProcessorCommon, module: Smee.XMLProcessor.Legacy
-
+  
   describe "tidy/1 (specific)" do
 
     test "returns tidied XML if passed valid XML" do

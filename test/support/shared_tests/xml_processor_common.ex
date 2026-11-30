@@ -62,8 +62,6 @@ defmodule SmeeSharedTests.XMLProcessorCommon do
           {:ok, text} = ThisBackend.tidy(
                     @valid_metadata_xml
                   )
-
-          IO.puts text
                   
           assert {:ok, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" <> _} = ThisBackend.tidy(
                    @valid_metadata_xml
