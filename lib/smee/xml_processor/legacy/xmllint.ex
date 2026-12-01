@@ -5,10 +5,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmllint do
 
   @base_command ~w(--nonet)
 
-  @doc """
-  Validates XML - checks that it is well-formed and complies with SAML metadata schema. It does **not* check
-    signatures or expiry.
-  """
+  @doc false
   @spec validate(xml :: binary(), options :: keyword()) :: {:ok, binary()} | {:error, binary()}
   def validate(xml, options \\ []) do
     lint(xml, :validate, options)
@@ -28,6 +25,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmllint do
 
   ################################################################################
 
+  @doc false
   @spec lint(xml :: binary(), mode :: atom(), options :: keyword()) ::
           {:ok, binary()} | {:error, binary()}
   defp lint(xml, mode, options) do
@@ -45,11 +43,13 @@ defmodule Smee.XMLProcessor.Legacy.Xmllint do
     end
   end
 
+  @doc false
   @spec build_command(mode :: atom(), options :: keyword()) :: list()
   defp build_command(:validate, options) do
     @base_command ++ schema(options) ++ format_options(options) ++ ["--noout", "-"]
   end
 
+  @doc false
   defp build_command(:well_formed, _options) do
     @base_command ++ ["--noout", "-"]
   end
@@ -58,11 +58,13 @@ defmodule Smee.XMLProcessor.Legacy.Xmllint do
     @base_command ++ ["--format", "--nsclean"] ++ format_options(options) ++ ["-"]
   end
 
+  @doc false
   @spec schema(options :: keyword()) :: list()
   defp schema(_options) do
     ["--schema", Resources.saml_metadata_xml_schema_file()]
   end
 
+  @doc false
   @spec format_options(options :: keyword()) :: list()
   defp format_options([]) do
     []
@@ -77,6 +79,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmllint do
   #    Enum.join(command, " ")
   #  end
 
+  @doc false
   # credo:disable-for-this-file Credo.Check.Refactor.CyclomaticComplexity
   @spec parse_error(status :: integer, err :: binary()) :: binary()
   defp parse_error(status, err) do

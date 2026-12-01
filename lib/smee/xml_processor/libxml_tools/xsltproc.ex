@@ -4,6 +4,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xsltproc do
 
   @base_command ~w(xsltproc --nowrite)
 
+  @doc false
   @spec transform(
           xml :: binary(),
           stylesheet :: binary(),
@@ -45,11 +46,13 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xsltproc do
 
   ################################################################################
 
+  @doc false
   @spec build_command(xml_file :: binary(), stylesheet_file :: binary(), params :: keyword()) :: list()
   defp build_command(xml_file, stylesheet_file, params) do
     @base_command ++ format_params(params) ++ [stylesheet_file, xml_file] 
   end
 
+  @doc false
   @spec format_params(params :: keyword()) :: list()
   defp format_params([]) do
     []
@@ -66,6 +69,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xsltproc do
   #    Enum.join(command, " ")
   #  end
 
+  @doc false
   # credo:disable-for-this-file Credo.Check.Refactor.CyclomaticComplexity
   @spec parse_error(status :: integer(), err :: binary()) :: binary()
   defp parse_error(status, err) do

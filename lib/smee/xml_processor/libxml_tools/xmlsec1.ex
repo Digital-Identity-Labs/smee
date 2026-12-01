@@ -6,7 +6,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1 do
 
   @base_command ~w(xmlsec1 verify --enabled-key-data rsa --id-attr:ID urn:oasis:names:tc:SAML:2.0:metadata:EntitiesDescriptor)
 
-
+  @doc false
   @spec verify(xml :: binary(), cert_file :: binary(), opts :: keyword()) :: {:ok, boolean()} | {:error, binary()}
   def verify(xml, cert_file, _opts \\ []) do
 
@@ -31,6 +31,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1 do
     
   end
 
+  @doc false
   @spec build_command(xml_file :: binary(), cert_file :: binary()) :: list()
   defp build_command(xml_file, cert_file) do
     @base_command ++
@@ -42,6 +43,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1 do
     ]
   end
 
+  @doc false
   @spec parse_error(status :: integer(), err :: binary()) :: binary()
   defp parse_error(status, err) do
     type =
@@ -53,6 +55,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1 do
     "#{type}: #{err}"
   end
 
+  @doc false
   @spec version_dependent_options() :: list(binary())
   defp version_dependent_options do
     if Xmlsec1Version.modern_opts?() do

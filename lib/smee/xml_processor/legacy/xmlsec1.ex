@@ -7,7 +7,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
 
   @base_command ~w(verify --enabled-key-data rsa --id-attr:ID urn:oasis:names:tc:SAML:2.0:metadata:EntitiesDescriptor)
 
-
+  @doc false
   @spec verify(xml :: binary(), cert_file :: binary(), opts :: keyword()) :: {:ok, binary} | {:error, binary()}
   def verify(xml, cert_file, _opts \\ []) do
     
@@ -20,6 +20,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec build_command(xml :: binary(), cert_file :: binary()) :: list()
   defp build_command(_xml, cert_file) do
     @base_command ++
@@ -31,11 +32,13 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
       ]
   end
 
+  @doc false
   @spec debug_command(command :: list()) :: binary()
   defp debug_command(command) do
     Enum.join(command, " ")
   end
 
+  @doc false
   @spec parse_error(status :: integer(), err :: binary()) :: binary()
   defp parse_error(status, err) do
     type =
@@ -47,6 +50,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
     "#{type}: #{err}"
   end
 
+  @doc false
   @spec version_dependent_options() :: list(binary())
   defp version_dependent_options do
     if new_opts?() do
@@ -56,6 +60,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec new_opts?() :: boolean()
   defmemop new_opts? do
     cond do
@@ -66,6 +71,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec command_is_modern?() :: boolean()
   defp command_is_modern? do
     output =
@@ -82,6 +88,7 @@ defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec version_check(major :: integer() | binary(), minor :: integer() | binary()) :: boolean()
   defp version_check(major, minor) when is_binary(major) or is_binary(minor) do
     version_check(String.to_integer("#{major}"), String.to_integer("#{minor}"))

@@ -4,6 +4,7 @@ defmodule Smee.XMLProcessor.Legacy.Xsltproc do
 
   @base_command ~w(--nowrite)
 
+  @doc false
   @spec transform(
           xml :: binary(),
           stylesheet :: binary(),
@@ -32,6 +33,7 @@ defmodule Smee.XMLProcessor.Legacy.Xsltproc do
     end
   end
 
+  @doc false
   @spec transform!(
           xml :: binary(),
           stylesheet :: binary(),

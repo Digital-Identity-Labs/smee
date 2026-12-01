@@ -5,7 +5,8 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1Version do
   @moduledoc false
 
   alias Smee.SysCfg
-  
+
+  @doc false
   @spec modern_opts?() :: boolean()
   defmemo modern_opts? do
     cond do
@@ -16,6 +17,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1Version do
     end
   end
 
+  @doc false
   @spec command_is_modern?() :: boolean()
   def command_is_modern? do
     output =
@@ -36,6 +38,7 @@ defmodule Smee.XMLProcessor.LibXMLTools.Xmlsec1Version do
     end
   end
 
+  @doc false
   @spec version_check(major :: integer() | binary(), minor :: integer() | binary()) :: boolean()
   def version_check(major, minor) when is_binary(major) or is_binary(minor) do
     version_check(String.to_integer("#{major}"), String.to_integer("#{minor}"))

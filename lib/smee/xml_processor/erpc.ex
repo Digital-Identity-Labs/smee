@@ -66,10 +66,12 @@ defmodule Smee.XMLProcessor.ERPC do
 
   ####################
 
+  @spec sanitize_opts(opts :: keyword()) :: {:ok, keyword()}
   def sanitize_opts(opts) do
     {:ok, Keyword.drop(opts, [:backend])}
   end
 
+  @spec service_node(opts :: keyword()) :: {:ok, binary()}
   def service_node(opts \\ []) do
     node = opts[:service_node] || SysCfg.xml_service_node()
     {:ok, node}

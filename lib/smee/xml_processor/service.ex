@@ -65,7 +65,8 @@ defmodule Smee.XMLProcessor.Service do
   end
 
   ####################
-
+  
+  @spec sanitize_opts(opts :: keyword()) :: {:ok, keyword()}
   def sanitize_opts(nil) do
     {:ok, []}
   end
@@ -74,6 +75,8 @@ defmodule Smee.XMLProcessor.Service do
     {:ok, Keyword.drop(opts, [:backend])}
   end
 
+
+  @spec service_pid(opts :: keyword()) :: {:ok, pid()}
   def service_pid(opts \\ []) do
     name = opts[:service_name] || SysCfg.xml_service_name()
 
