@@ -1,4 +1,7 @@
 defmodule Smee.Security do
+
+  require Logger
+
   @moduledoc """
   `Smee.Security` uses XML signatures to provide anti-tampering and origin authentication features.
 
@@ -9,27 +12,34 @@ defmodule Smee.Security do
   """
 
   alias Smee.Metadata
-
-  @doc """
-  Returns a metadata struct with `verified: true` set if verification passes, or raises an exception.
-  """
-  @spec verify!(metadata :: Metadata.t()) :: Metadata.t()
-  def verify!(metadata) do
-    apply(selected_backend(), :verify!, [metadata])
-  end
+  alias Smee.XMLProcessor
+  alias Smee.SigningCertificate
 
   @doc """
   Returns a metadata struct in an :ok/:error tuple, with `verified: true` set if verification passes.
   """
   @spec verify(metadata :: Metadata.t()) :: {:ok, Metadata.t()} | {:error, binary()}
   def verify(metadata) do
-    try do
-      {:ok, verify!(metadata)}
-    rescue
-      e -> {:error, Exception.message(e)}
+    
+    with {:ok, cert_file_path} <- SigningCertificate.prepare_file(metadata) do
+      case XMLProcessor.verify(metadata.data, cert_file_path, []) do
+        {:ok, _} -> {:ok, Map.merge(metadata, %{verified: true})}
+        {:error, msg} -> {:error, msg}
+      end
     end
   end
 
+  @doc """
+  Returns a metadata struct with `verified: true` set if verification passes, or raises an exception.
+  """
+  @spec verify!(metadata :: Metadata.t()) :: Metadata.t()
+  def verify!(metadata) do
+    case verify(metadata) do
+      {:ok, result} -> result
+      {:error, msg} -> raise(msg)
+    end
+  end
+  
   @doc """
   Returns true or false depending on verification status of the passed metadata.
 
@@ -39,22 +49,13 @@ defmodule Smee.Security do
   def verify?(%Metadata{verified: true}), do: true
 
   def verify?(metadata) do
-    try do
-      %Metadata{verified: value} = verify!(metadata)
-      value
-    rescue
-      _ -> false
+    with {:ok, cert_file_path} <- SigningCertificate.prepare_file(metadata) do
+      XMLProcessor.verify?(metadata.data, cert_file_path, [])
+    else
+      {:error, msg} ->
+        Logger.error("Cannot verify metadata because certificate preparation has failed: #{msg}")
+        false
     end
   end
 
-  #  def expired?(metadata) do
-  #
-  #  end
-
-  ################################################################################
-
-  @spec selected_backend() :: atom()
-  defp selected_backend() do
-    Smee.SysCfg.security_backend()
-  end
 end

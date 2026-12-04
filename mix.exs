@@ -4,7 +4,7 @@ defmodule Smee.MixProject do
   def project do
     [
       app: :smee,
-      version: "0.7.0",
+      version: "0.8.0",
       elixir: "~> 1.19",
       description:
         "SAML Metadata Extractor, Etc: A library for processing large collections of SAML metadata",
@@ -20,7 +20,7 @@ defmodule Smee.MixProject do
       docs: [
         main: "readme",
         logo: "logo.png",
-        extras: ["README.md", "LICENSE"]
+        extras: ["README.md", "LICENSE", "CHANGELOG.md", "CODE_OF_CONDUCT.md"]
       ],
       deps: deps(),
       # Needed until issue fixed in Rambo
@@ -42,6 +42,7 @@ defmodule Smee.MixProject do
       {:req, "~> 0.6"},
       {:sweet_xml, "~> 0.7"},
       {:rambo, "~> 0.3"},
+      {:forcola, "~> 0.12.1"},
       {:briefly, "~> 0.5"},
       # {:easy_ssl, "~> 1.3"},
       {:xmerl_xml_indent, "~> 0.2.0"},
@@ -52,6 +53,8 @@ defmodule Smee.MixProject do
       {:csv, "~> 3.2"},
       {:zarex, "~> 1.0"},
       {:iteraptor, "~> 1.15"},
+      {:rustler, "~> 0.38.0"},
+      #{:rustler_precompiled, "~> 0.10"},
 
       {:apex, "~> 1.2", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -63,12 +66,6 @@ defmodule Smee.MixProject do
       {:ex_json_schema, "~> 0.10", only: :test, runtime: false},
       {:json_comparator, "~> 1.0", only: :test, runtime: false},
       {:mdex, "~> 0.13.2"},
-      #{:mix_safe, "~> 1.1", only: [:dev, :test], runtime: false},
-      # https://github.com/lucacorti/sassone ?
-      # https://hex.pm/packages/cheer
-      # https://hex.pm/packages/xm
-      # https://hex.pm/packages/forcola
-
     ]
   end
 
@@ -93,6 +90,6 @@ defmodule Smee.MixProject do
   end
 
   # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support", "priv"]
+  defp elixirc_paths(:test), do: ["lib", "test/support/shared_tests", "priv"]
   defp elixirc_paths(_), do: ["lib", "priv"]
 end

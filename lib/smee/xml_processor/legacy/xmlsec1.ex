@@ -1,29 +1,28 @@
-defmodule Smee.Security.Xmlsec1 do
+defmodule Smee.XMLProcessor.Legacy.Xmlsec1 do
   use Memoize
 
   @moduledoc false
-
-  alias Smee.SigningCertificate
-  alias Smee.Metadata
+  
   alias Smee.SysCfg
 
   @base_command ~w(verify --enabled-key-data rsa --id-attr:ID urn:oasis:names:tc:SAML:2.0:metadata:EntitiesDescriptor)
 
-  @spec verify!(metadata :: Metadata.t()) :: Metadata.t()
-  def verify!(metadata) do
-    cert_file = SigningCertificate.prepare_file!(metadata)
+  @doc false
+  @spec verify(xml :: binary(), cert_file :: binary(), opts :: keyword()) :: {:ok, binary} | {:error, binary()}
+  def verify(xml, cert_file, _opts \\ []) do
+    
+    command = build_command(xml, cert_file)
 
-    command = build_command(metadata, cert_file)
-
-    case Rambo.run("xmlsec1", command, in: metadata.data, log: false) do
-      {:ok, %Rambo{status: 0, out: _out}} -> Map.merge(metadata, %{verified: true})
-      {:error, %Rambo{status: status, err: err}} -> raise(parse_error(status, err))
-      _other -> raise "Unknown xmlsec1 error has occurred. Command was: #{debug_command(command)}"
+    case Rambo.run("xmlsec1", command, in: xml, log: false) do
+      {:ok, %Rambo{status: 0, out: _out}} -> {:ok, true}
+      {:error, %Rambo{status: status, err: err}} -> {:error, parse_error(status, err)}
+      _other -> {:error, "Unknown xmlsec1 error has occurred. Command was: #{debug_command(command)}"}
     end
   end
 
-  @spec build_command(metadata :: Metadata.t(), cert_file :: binary()) :: list()
-  defp build_command(_metadata, cert_file) do
+  @doc false
+  @spec build_command(xml :: binary(), cert_file :: binary()) :: list()
+  defp build_command(_xml, cert_file) do
     @base_command ++
       version_dependent_options() ++
       [
@@ -33,11 +32,13 @@ defmodule Smee.Security.Xmlsec1 do
       ]
   end
 
+  @doc false
   @spec debug_command(command :: list()) :: binary()
   defp debug_command(command) do
     Enum.join(command, " ")
   end
 
+  @doc false
   @spec parse_error(status :: integer(), err :: binary()) :: binary()
   defp parse_error(status, err) do
     type =
@@ -49,6 +50,7 @@ defmodule Smee.Security.Xmlsec1 do
     "#{type}: #{err}"
   end
 
+  @doc false
   @spec version_dependent_options() :: list(binary())
   defp version_dependent_options do
     if new_opts?() do
@@ -58,6 +60,7 @@ defmodule Smee.Security.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec new_opts?() :: boolean()
   defmemop new_opts? do
     cond do
@@ -68,6 +71,7 @@ defmodule Smee.Security.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec command_is_modern?() :: boolean()
   defp command_is_modern? do
     output =
@@ -84,6 +88,7 @@ defmodule Smee.Security.Xmlsec1 do
     end
   end
 
+  @doc false
   @spec version_check(major :: integer() | binary(), minor :: integer() | binary()) :: boolean()
   defp version_check(major, minor) when is_binary(major) or is_binary(minor) do
     version_check(String.to_integer("#{major}"), String.to_integer("#{minor}"))
