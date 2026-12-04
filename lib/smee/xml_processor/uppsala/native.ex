@@ -2,8 +2,12 @@ defmodule Smee.XMLProcessor.Uppsala.Native do
 
   @moduledoc false
   
-  use Rustler, otp_app: :smee, crate: "uppsala_xml_processor"
-
+  use RustlerPrecompiled,
+      otp_app: :smee,
+      crate: "uppsala_xml_processor",
+      base_url: "https://github.com/Digital-Identity-Labs/smee/releases/download/v0.1.0",
+      version: "0.1.0"
+  
   ## When the NIF is loaded these functions will be overloaded with native equivalents
   @doc false
   def well_formed(_string), do: :erlang.nif_error(:nif_not_loaded)
