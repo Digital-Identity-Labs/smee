@@ -1,8 +1,5 @@
 name: Build precompiled NIFs
 
-env:
-  NIF_DIRECTORY: "native/uppsala_xml_processor"
-
 on:
   push:
     branches:
