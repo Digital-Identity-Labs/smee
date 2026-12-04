@@ -127,6 +127,8 @@ def deps do
 end
 ```
 
+Precompiled Rust NIFs should be downloaded automatically on most platforms but if that fails you can compile one locally by setting `UPPSALA_BUILD=true` before running `mix`. You'll need the basic rust toolchain to be installed.
+
 ## XML Backends
 
 It is now possible to select an XML-processing backend. The XML backend is responsible for tidying, verify and validating XML,
