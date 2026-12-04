@@ -1,12 +1,15 @@
 defmodule Smee.XMLProcessor.Uppsala.Native do
 
   @moduledoc false
+
+  ##
+  version = Mix.Project.config()[:version]
   
   use RustlerPrecompiled,
       otp_app: :smee,
       crate: "uppsala_xml_processor",
-      base_url: "https://github.com/Digital-Identity-Labs/smee/releases/download/v0.1.0",
-      version: "0.1.0",
+      base_url: "https://github.com/Digital-Identity-Labs/smee/releases/download/v#{version}",
+      version: version,
       force_build: System.get_env("UPPSALA_BUILD") in ["1", "true", "TRUE"]
   
   ## When the NIF is loaded these functions will be overloaded with native equivalents
