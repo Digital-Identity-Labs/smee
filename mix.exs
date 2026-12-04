@@ -1,10 +1,12 @@
 defmodule Smee.MixProject do
   use Mix.Project
 
+  @version "0.8.0"
+  
   def project do
     [
       app: :smee,
-      version: "0.8.0",
+      version: @version,
       elixir: "~> 1.19",
       description:
         "SAML Metadata Extractor, Etc: A library for processing large collections of SAML metadata",
