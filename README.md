@@ -154,8 +154,7 @@ config :smee, :xml_processor, :libxml_tools
 config :smee, :xml_processor, Smee.XMLProcessor.Uppsala
 ```
 
-If you are happy to use the default backend (`Smee.XMLProcessor.Uppsala`) then no configuration is necessary. You will
-almost certainly not need to use the backend directly.
+If you are happy to use the default backend (`Smee.XMLProcessor.Uppsala`) then no configuration is necessary. You will almost certainly not need to use the backend directly.
 
 ### Supported XML Backends
 

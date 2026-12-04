@@ -53,6 +53,8 @@ A rewritten XML processing backend, at last! 🎉
   compile properly on modern Macs. It is only provided as a temporary fallback option in case the two new supported backends
   (Uppsala and LibXMLTools) do not behave as expected.
 
+### Known Issues
+* There is currently no precompiled NIF for musl/Alpine Linux. You may be able to compile it in-place by setting the env variable `UPPSALA_BUILD=true` before running `mix`. Patches or suggestions welcome - I'm baffled. See [issue 101](https://github.com/Digital-Identity-Labs/smee/issues/101)
 
 ## [0.7.0] - 2026-07-xx
 
