@@ -50,6 +50,11 @@ defmodule Smee.SysCfg do
   def xml_service_name() do
     Application.get_env(:smee, :xml_service_name, :xml_service)
   end
+
+  @spec xml_service_url() :: atom()
+  def xml_service_url() do
+    Application.get_env(:smee, :xml_service_url, "http://localhost:8080")
+  end
   
   ################################################################################
 end
