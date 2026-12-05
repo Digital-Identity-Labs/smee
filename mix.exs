@@ -2,7 +2,7 @@ defmodule Smee.MixProject do
   use Mix.Project
 
   @version "0.8.0"
-  
+
   def project do
     [
       app: :smee,
@@ -84,6 +84,13 @@ defmodule Smee.MixProject do
 
   defp package() do
     [
+      files: [
+        "lib",
+        "native/uppsala_xml_processor/.cargo",
+        "native/uppsala_xml_processor/src",
+        "native/uppsala_xml_processor/Cargo*",
+        "checksum-*.exs",
+        "mix.exs"],
       licenses: ["Apache-2.0"],
       links: %{
         "GitHub" => "https://github.com/Digital-Identity-Labs/smee"

@@ -60,7 +60,7 @@ defmodule Smee.XMLProcessor.HTTP do
 
   ## Does not support params yet because I've painted myself into a corner
   @impl true
-  def transform(xml, stylesheet, params, opts) do
+  def transform(xml, stylesheet, _params, opts) do
     with {:ok, opts} <- sanitize_opts(opts),
          {:ok, url} <- service_url(opts) do
       case http_post(url, "/assets", stylesheet) do
@@ -107,7 +107,7 @@ defmodule Smee.XMLProcessor.HTTP do
     {:ok, url}
   end
 
-  def http_post(base_url, path, data, opts \\ []) do
+  def http_post(base_url, path, data, _opts \\ []) do
     case req(base_url)
          |> Req.post(url: path, body: data) do
       {:ok, %{status: 200, body: body}} -> {:ok, body}

@@ -1,7 +1,7 @@
 defmodule Smee.XMLProcessor.Uppsala.Native do
 
   @moduledoc false
-
+  
   ##
   version = Mix.Project.config()[:version]
   
