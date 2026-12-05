@@ -86,7 +86,8 @@ defmodule Smee.MixProject do
     [
       files: [
         "lib",
-        "priv",
+        "priv/xml_schema",
+        "priv/xslt",
         "logo.png",
         "README.md",
         "LICENSE",
