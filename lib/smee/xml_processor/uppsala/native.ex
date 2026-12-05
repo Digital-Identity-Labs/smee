@@ -8,7 +8,7 @@ defmodule Smee.XMLProcessor.Uppsala.Native do
   use RustlerPrecompiled,
       otp_app: :smee,
       crate: "uppsala_xml_processor",
-      base_url: "https://github.com/Digital-Identity-Labs/smee/releases/download/v#{version}",
+      base_url: "https://github.com/Digital-Identity-Labs/smee/releases/download/#{version}",
       version: version,
       force_build: System.get_env("UPPSALA_BUILD") in ["1", "true", "TRUE"]
   
