@@ -122,7 +122,7 @@ by adding `Smee` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:smee, "~> 0.8.0"}
+    {:smee, "~> 0.8.1"}
   ]
 end
 ```

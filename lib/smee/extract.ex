@@ -13,16 +13,12 @@ defmodule Smee.Extract do
   alias Smee.Metadata
   alias Smee.Entity
 
-  # @list_ids_s File.read!(Application.app_dir(:smee, "priv/xslt/list_ids.xsl"))
-  @list_entity_attrs_s File.read!(Application.app_dir(:smee, "priv/xslt/list_entity_attrs.xsl"))
-  # @list_mdui_s File.read! Path.join(Application.app_dir(:smee, "priv"), "xslt/list_mdui.xsl") 
-  #@entity_s File.read!(Application.app_dir(:smee, "priv/xslt/extract_entity.xsl"))
-
+  @list_entity_attrs_s File.read!(Path.join(:code.priv_dir(:smee), "xslt/list_entity_attrs.xsl"))
 
   @doc """
   Returns a list of all entity IDs in a Metadata struct.
- 
-  If an error occurs it will be logged and an empty list returned.
+
+    If an error occurs it will be logged and an empty list returned.
     
   This is an old function from the early days of Smee and has caused a few problems, because sometimes it's better to
     fail properly. It's better to use a newer alternative function if you can.
@@ -41,7 +37,7 @@ defmodule Smee.Extract do
   def list_entity_ids(metadata, opts \\ []) do
     XMLProcessor.list_ids(metadata.data, opts)
   end
-  
+
   @doc """
   Returns a list of all entity IDs in a Metadata struct.
 
@@ -51,7 +47,7 @@ defmodule Smee.Extract do
   def list_entity_ids!(metadata, opts \\ []) do
     XMLProcessor.list_ids!(metadata.data, opts)
   end
-  
+
   @doc """
   Returns a map of all unique metadata Entity Attributes and their values
   """
@@ -82,7 +78,11 @@ defmodule Smee.Extract do
   """
   @spec mdui_info(metadata :: Metadata.t()) :: map()
   def mdui_info(%Metadata{} = metadata) do
-    case XMLProcessor.transform(metadata.data, File.read!("priv/xslt/list_mdui.xsl"), []) do
+    case XMLProcessor.transform(
+           metadata.data,
+           File.read!(Path.join(:code.priv_dir(:smee), "xslt/list_mdui.xsl")),
+           []
+         ) do
       {:ok, txt} -> build_mdui_records(txt)
       {:error, _msg} -> %{}
     end

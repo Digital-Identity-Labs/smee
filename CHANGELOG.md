@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2026-12-05
+
+Embarrassingly quick patch release
+
+### Fixes
+- The improved way to find bundled `priv/` resources introduced in 0.7.0 did not work when Smee was packaged, only when
+  run from a remote git or from local sourcecode. This release tries again using Erlang's `:code.priv/1` function.
+
 ## [0.8.0] - 2026-12-05
 
 A rewritten XML processing backend, at last! 🎉

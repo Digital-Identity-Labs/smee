@@ -4,12 +4,12 @@ defmodule Smee.Resources do
   @doc false
   @spec saml_metadata_xml_schema_file() :: binary()
   def saml_metadata_xml_schema_file do
-    Path.join(Application.app_dir(:smee, "priv"), "xml_schema/mdqt_check_schema.xsd")
+    Path.join(:code.priv_dir(:smee), "xml_schema/mdqt_check_schema.xsd")
   end
 
   @spec saml_metadata_xml_schema_dir() :: binary()
   def saml_metadata_xml_schema_dir do
-    Path.join(Application.app_dir(:smee, "priv"), "xml_schema")
+    Path.join(:code.priv_dir(:smee), "xml_schema")
   end
   
   @doc false

@@ -46,8 +46,8 @@ defmodule Smee.XMLProcessor.Legacy do
   alias Smee.XMLProcessor.Legacy.Xmlsec1
   alias Smee.XMLProcessor.Legacy.Xsltproc
 
-  @list_ids_s File.read!(Application.app_dir(:smee, "priv/xslt/list_ids.xsl"))
-  @entity_s File.read!(Application.app_dir(:smee, "priv/xslt/extract_entity.xsl"))
+  @list_ids_s File.read!(Path.join(:code.priv_dir(:smee), "xslt/list_ids.xsl"))
+  @entity_s File.read!(Path.join(:code.priv_dir(:smee), "xslt/extract_entity.xsl"))
 
   @impl true
   def tidy(xml, opts) do
