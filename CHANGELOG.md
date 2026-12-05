@@ -4,13 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.8.1] - 2026-12-05
+## [0.8.1] & [0.8.1] - 2026-12-05
 
 Embarrassingly quick patch release
 
 ### Fixes
 - The improved way to find bundled `priv/` resources introduced in 0.7.0 did not work when Smee was packaged, only when
   run from a remote git or from local sourcecode. This release tries again using Erlang's `:code.priv/1` function.
+- It also helps if I *include them in the package* (switched to explicit file inclusion in 0.8.0)
 
 ## [0.8.0] - 2026-12-05
 
@@ -255,6 +256,8 @@ XML storage and publishing bugfixes and small improvements, plus some breaking A
 ## [0.1.0] - 2023-04-11
 Initial release
 
+[0.8.2]: https://github.com/Digital-Identity-Labs/smee/compare/0.8.1...0.8.2
+[0.8.1]: https://github.com/Digital-Identity-Labs/smee/compare/0.8.0...0.8.1
 [0.8.0]: https://github.com/Digital-Identity-Labs/smee/compare/0.7.0...0.8.0
 [0.7.0]: https://github.com/Digital-Identity-Labs/smee/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/Digital-Identity-Labs/smee/compare/0.5.1...0.6.0

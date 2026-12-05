@@ -1,7 +1,7 @@
 defmodule Smee.MixProject do
   use Mix.Project
 
-  @version "0.8.1"
+  @version "0.8.2"
 
   def project do
     [
@@ -86,6 +86,11 @@ defmodule Smee.MixProject do
     [
       files: [
         "lib",
+        "priv",
+        "logo.png",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
         "native/uppsala_xml_processor/.cargo",
         "native/uppsala_xml_processor/src",
         "native/uppsala_xml_processor/Cargo*",

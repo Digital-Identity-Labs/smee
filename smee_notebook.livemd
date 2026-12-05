@@ -3,7 +3,7 @@
 # Smee Workbook
 
 ```elixir
-Mix.install([{:smee, ">= 0.8.0"}])
+Mix.install([{:smee, ">= 0.8.2"}])
 alias Smee.{Metadata, Entity, Source, MDQ, Filter, Sigil, Publish, Transform, Extract, Fetch}
 ```
 
@@ -85,4 +85,4 @@ alias Smee.{Source, Fetch, Filter, Metadata, Publish}
 
 ```
 
-<!-- livebook:{"offset":2213,"stamp":{"token":"XCP.XD0OIaQH31Umc3ti7T6rrdtZl3yQ09S5EmpDPMiE0b_Hx451Ot5LoKTHdDetdniLncta61P7vTUCmkDEVJeEe9bbUEMT5v5vmMymJpehzMa01S54EpwJ4xo6","version":2}} -->
+<!-- livebook:{"offset":2191,"stamp":{"token":"XCP.3ZhILSWBNz_i-ssrS7_UlcFL0KhtssheUpxXtnifBQ5wEuWMZ9Kp5UG7lBx45XVLUz1YyLrCjb1dtvi62vQ9IPnIU91zGqu_0_F6hdlfvgX-8AtBUxKk4N2M","version":2}} -->
