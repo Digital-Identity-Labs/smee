@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.3] - 2026-12-22
+
+Breaking native code out into `SmeeNative`
+
+### Improvements
+- Rust code has been removed and migrated to the `SmeeNative` package, which will hopefully
+  make maintenance and updates for that code easier (the precompilation is awkward). SmeeNative
+  is currently a required dependency of Smee (as it's used by the default XML backend) so you don't need to add it to your application's list of dependencies. If we ever get a pure Elixir
+  XML backend this might change.
+- Tweaks to dependencies (no Rustler, environments for others fixed)
+
 ## [0.8.1] & [0.8.1] - 2026-12-05
 
 Embarrassingly quick patch release
@@ -256,6 +267,7 @@ XML storage and publishing bugfixes and small improvements, plus some breaking A
 ## [0.1.0] - 2023-04-11
 Initial release
 
+[0.8.3]: https://github.com/Digital-Identity-Labs/smee/compare/0.8.2...0.8.3
 [0.8.2]: https://github.com/Digital-Identity-Labs/smee/compare/0.8.1...0.8.2
 [0.8.1]: https://github.com/Digital-Identity-Labs/smee/compare/0.8.0...0.8.1
 [0.8.0]: https://github.com/Digital-Identity-Labs/smee/compare/0.7.0...0.8.0

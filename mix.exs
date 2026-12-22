@@ -1,7 +1,7 @@
 defmodule Smee.MixProject do
   use Mix.Project
 
-  @version "0.8.2"
+  @version "0.8.3"
 
   def project do
     [
@@ -41,28 +41,27 @@ defmodule Smee.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:smee_native, "~> 0.1"},
       {:req, "~> 0.6"},
       {:sweet_xml, "~> 0.7"},
       {:rambo, "~> 0.3"},
-      {:forcola, "~> 0.12.1"},
+      {:forcola, "~> 0.12"},
       {:briefly, "~> 0.5"},
       # {:easy_ssl, "~> 1.3"},
-      {:xmerl_xml_indent, "~> 0.2.0"},
-      {:xmlixer, "~> 0.1.1"},
+      {:xmerl_xml_indent, "~> 0.2"},
+      {:xmlixer, "~> 0.1"},
       {:castore, ">= 1.0.5"},
       {:memoize, "~> 1.4"},
       {:jason, "~> 1.4"},
       {:csv, "~> 3.2"},
       {:zarex, "~> 1.0"},
       {:iteraptor, "~> 1.15"},
-      {:rustler, ">= 0.0.0", optional: true},
-      {:rustler_precompiled, "~> 0.10"},
 
       {:apex, "~> 1.2", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.18", only: [:dev, :test]},
       {:benchee, "~> 1.3", only: [:dev, :test]},
-      {:ex_doc, "~> 0.40"},
+      {:ex_doc, "~> 0.40", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
       {:doctor, "~> 0.21", only: :dev, runtime: false},
       {:ex_json_schema, "~> 0.10", only: :test, runtime: false},
