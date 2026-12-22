@@ -20,18 +20,17 @@ defmodule Smee.XMLProcessor.Uppsala do
   use Smee.XMLProcessor.XMLProcessorBackend, id: :uppsala
   
   #require Logger
-
-  alias Smee.XMLProcessor.Uppsala.Native
+  
   alias Smee.Resources
 
   @impl true
   def tidy(xml, _opts) do
-    Native.tidy(xml)
+    SmeeNative.tidy(xml)
   end
 
   @impl true
   def well_formed(xml, _opts) do
-    case Native.well_formed(xml) do
+    case SmeeNative.well_formed(xml) do
       {:ok, _} -> {:ok, xml}
       {:error, msg} -> {:error, "Invalid XML: #{msg}"}
     end
@@ -42,7 +41,7 @@ defmodule Smee.XMLProcessor.Uppsala do
     base_schema = File.read!(Resources.saml_metadata_xml_schema_file())
     schema_dir = Resources.saml_metadata_xml_schema_dir()
     xml = String.trim(xml)
-    case Native.validate(xml, base_schema, schema_dir) do
+    case SmeeNative.validate(xml, base_schema, schema_dir) do
       {:ok, _validated_xml} -> {:ok, xml}
       {:error, msg} -> {:error, msg}
     end
@@ -51,7 +50,7 @@ defmodule Smee.XMLProcessor.Uppsala do
   @impl true
   def verify(xml, certificates, _opts) do
     certificates = File.read!(certificates)
-    case Native.verify(xml, certificates) do
+    case SmeeNative.verify(xml, certificates) do
       {:ok, "true"} -> {:ok, true}
       {:ok, "false"} -> {:error, "Verification failed"}
       {:error, msg} -> {:error, msg}
@@ -60,17 +59,17 @@ defmodule Smee.XMLProcessor.Uppsala do
 
   @impl true
   def transform(xml, stylesheet, params, _opts) do
-    Native.transform(xml, stylesheet, preprocess_params(params))
+    SmeeNative.transform(xml, stylesheet, preprocess_params(params))
   end
 
   @impl true
   def list_ids(xml, _opts) do
-    Native.list_ids(xml)
+    SmeeNative.list_ids(xml)
   end
 
   @impl true
   def extract_entity(xml, entity_id, _opts) do
-    case Native.extract_entities(xml, sanitize_id!(entity_id)) do
+    case SmeeNative.extract_entities(xml, sanitize_id!(entity_id)) do
       {:ok, []} -> {:ok, nil}
       {:ok, entities} -> {:ok, List.first(entities)}
       {:error, msg} -> {:error, "Cannot find #{entity_id} in metadata, error occurred! #{msg}"}
