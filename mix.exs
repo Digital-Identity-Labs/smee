@@ -91,10 +91,6 @@ defmodule Smee.MixProject do
         "README.md",
         "LICENSE",
         "CHANGELOG.md",
-        "native/uppsala_xml_processor/.cargo",
-        "native/uppsala_xml_processor/src",
-        "native/uppsala_xml_processor/Cargo*",
-        "checksum-*.exs",
         "mix.exs"],
       licenses: ["Apache-2.0"],
       links: %{
