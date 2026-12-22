@@ -3,23 +3,9 @@
 # Smee Workbook
 
 ```elixir
-Mix.install([{:smee, ">= 0.8.2"}])
+Mix.install([{:smee, ">= 0.8.3"}])
 alias Smee.{Metadata, Entity, Source, MDQ, Filter, Sigil, Publish, Transform, Extract, Fetch}
 ```
-
-## Requirements - Please Read!
-
-Backend tools
-Please note: Smee does not do all processing itself using Elixir - it sometimes cheats (OK, it often cheats) by sending
- data to external programs for processing. At the moment it requires the following commandline utilities:
-
-* xmlsec1
-* xmllint
-* xsltproc
-
-On Debian: `sudo apt-get install xmlsec1 libxml2-utils xsltproc`
-On RedHat: `sudo yum install xmlsec1 libxml2 libxslt`
-On Macs: `brew install xmlsec1 libxml2 libxslt`
 
 ## Grabbing some metadata with Smee
 
